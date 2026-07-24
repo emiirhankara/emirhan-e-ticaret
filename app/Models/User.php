@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+
+
+
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -18,16 +21,8 @@ class User extends Authenticatable
      * 
      *
      * @var list<string>
-     */
-    protected $fillable = [
-        'name',
-        'email',
-        'username',
-        'user_title',
-        'password',
-        'role',
-        'homepage_last_seen_at',
-    ];
+    */
+ 
 
     /**
     
@@ -80,4 +75,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(Order::class);
     }
-}
+
+protected $fillable = [
+    'name',
+    'email',
+    'password',
+    'role', // Eklediğinizden emin olun
+    'username', // Eğer kullanıyorsanız bunu da ekleyin
+    'user_title', // Sütunlarınız arasında vardı, bunu da ekleyin
+];    }

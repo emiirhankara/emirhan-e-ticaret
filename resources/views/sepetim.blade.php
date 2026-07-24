@@ -158,7 +158,8 @@
                         </div>
 
                         <!-- Checkout Form (tüm ödeme alanlarını kapsar) -->
-                        <form action="{{ route('cart.checkout') }}" method="POST" class="space-y-4 pt-2" id="checkout-form">
+                        <form action="{{ route('cart.checkout') }}" method="POST" class="space-y-4 pt-2"
+                            id="checkout-form">
                             @csrf
                             <input type="hidden" name="payment_method" id="selected-payment-method" value="credit_card">
 
@@ -167,8 +168,8 @@
                                 <label
                                     class="payment-method-btn flex items-center justify-center flex-col gap-2 p-3 rounded-xl border border-indigo-500/40 bg-indigo-500/5 cursor-pointer transition-all"
                                     id="btn-pay-cc">
-                                    <input type="radio" name="payment_method_radio" value="credit_card" checked class="hidden"
-                                        onchange="togglePaymentInputs('cc')">
+                                    <input type="radio" name="payment_method_radio" value="credit_card" checked
+                                        class="hidden" onchange="togglePaymentInputs('cc')">
                                     <span class="text-lg">💳</span>
                                     <span class="text-xs font-bold text-white">{{ __('messages.credit_card') }}</span>
                                 </label>
@@ -185,8 +186,8 @@
                                 <label
                                     class="payment-method-btn flex items-center justify-center flex-col gap-2 p-3 rounded-xl border border-white/10 bg-slate-900/40 hover:bg-slate-900/60 cursor-pointer transition-all"
                                     id="btn-pay-cod">
-                                    <input type="radio" name="payment_method_radio" value="cash_on_delivery" class="hidden"
-                                        onchange="togglePaymentInputs('cod')">
+                                    <input type="radio" name="payment_method_radio" value="cash_on_delivery"
+                                        class="hidden" onchange="togglePaymentInputs('cod')">
                                     <span class="text-lg">🚚</span>
                                     <span class="text-xs font-bold text-white">{{ __('Kapıda Ödeme') }}</span>
                                 </label>
@@ -213,45 +214,55 @@
 
                                 <!-- Banka Transferi -->
                                 <div id="transfer-details-pane" class="hidden space-y-3 pt-2">
-                                    <div class="p-3.5 bg-slate-950/40 rounded-xl border border-white/5 space-y-2.5 text-xs text-slate-300 leading-relaxed">
+                                    <div
+                                        class="p-3.5 bg-slate-950/40 rounded-xl border border-white/5 space-y-2.5 text-xs text-slate-300 leading-relaxed">
                                         <div class="font-bold text-indigo-300 border-b border-white/5 pb-1">
                                             {{ __('messages.bank_details') }}</div>
                                         <div><strong>{{ __('messages.bank_name') }}:</strong> Holt Bank Türkiye</div>
-                                        <div><strong>{{ __('messages.beneficiary') }}:</strong> HoltIQ Dış Ticaret A.Ş.</div>
+                                        <div><strong>{{ __('messages.beneficiary') }}:</strong> HoltIQ Dış Ticaret A.Ş.
+                                        </div>
                                         <div><strong>{{ __('messages.iban') }}:</strong> <span
-                                                class="font-mono text-indigo-400 select-all">TR00 3636 3636 3636 3636 3636 36
+                                                class="font-mono text-indigo-400 select-all">TR00 3636 3636 3636 3636 3636
+                                                36
                                                 06</span></div>
-                                        <div class="text-[10px] text-slate-500 italic">{{ __('messages.bank_note') }}</div>
+                                        <div class="text-[10px] text-slate-500 italic">{{ __('messages.bank_note') }}
+                                        </div>
                                     </div>
                                 </div>
 
                                 <!-- Kapıda Ödeme -->
                                 <div id="cod-details-pane" class="hidden space-y-3">
-                                    @if(auth()->check() && $siparisKonumlar->isNotEmpty())
+                                    @if (auth()->check() && $siparisKonumlar->isNotEmpty())
                                         {{-- Kayıtlı konumlar var: Seçim + Yeni Ekle --}}
                                         <div id="saved-locations-section" class="space-y-3">
                                             <p class="text-xs text-indigo-300 font-semibold flex items-center gap-2">
                                                 <span>📍</span> Kayıtlı Teslimat Adresleriniz
                                             </p>
                                             <div class="space-y-2" id="konum-list">
-                                                @foreach($siparisKonumlar as $konum)
-                                                    <label class="konum-radio-label flex items-start gap-3 p-3 rounded-xl border border-white/10 bg-white/5 hover:border-indigo-500/40 hover:bg-indigo-500/5 cursor-pointer transition-all group"
-                                                           data-il="{{ $konum->il }}"
-                                                           data-ilce="{{ $konum->ilce }}"
-                                                           data-adres="{{ $konum->adres }}"
-                                                           data-kapi="{{ $konum->kapi_no }}"
-                                                           data-telefon="{{ $konum->telefon }}">
-                                                        <input type="radio" name="konum_secim" value="{{ $konum->id }}"
-                                                               class="konum-radio mt-0.5 accent-indigo-500"
-                                                               {{ $konum->is_default || $loop->first ? 'checked' : '' }}
-                                                               onchange="fillKonumFields(this.closest('label'))">
+                                                @foreach ($siparisKonumlar as $konum)
+                                                    <label
+                                                        class="konum-radio-label flex items-start gap-3 p-3 rounded-xl border border-white/10 bg-white/5 hover:border-indigo-500/40 hover:bg-indigo-500/5 cursor-pointer transition-all group"
+                                                        data-il="{{ $konum->il }}" data-ilce="{{ $konum->ilce }}"
+                                                        data-adres="{{ $konum->adres }}"
+                                                        data-kapi="{{ $konum->kapi_no }}"
+                                                        data-telefon="{{ $konum->telefon }}">
+                                                        <input type="radio" name="konum_secim"
+                                                            value="{{ $konum->id }}"
+                                                            class="konum-radio mt-0.5 accent-indigo-500"
+                                                            {{ $konum->is_default || $loop->first ? 'checked' : '' }}
+                                                            onchange="fillKonumFields(this.closest('label'))">
                                                         <div class="flex-1 min-w-0">
-                                                            <div class="text-xs font-bold text-white">{{ $konum->il }} / {{ $konum->ilce }}</div>
-                                                            <div class="text-[11px] text-slate-400 mt-0.5 truncate">{{ $konum->adres }}{{ $konum->kapi_no ? ' No: '.$konum->kapi_no : '' }}</div>
-                                                            <div class="text-[11px] text-slate-500">📞 {{ $konum->telefon }}</div>
+                                                            <div class="text-xs font-bold text-white">{{ $konum->il }}
+                                                                / {{ $konum->ilce }}</div>
+                                                            <div class="text-[11px] text-slate-400 mt-0.5 truncate">
+                                                                {{ $konum->adres }}{{ $konum->kapi_no ? ' No: ' . $konum->kapi_no : '' }}
+                                                            </div>
+                                                            <div class="text-[11px] text-slate-500">📞
+                                                                {{ $konum->telefon }}</div>
                                                         </div>
-                                                        @if($konum->is_default)
-                                                            <span class="text-[9px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/20 rounded px-1.5 py-0.5 font-bold self-start">Varsayılan</span>
+                                                        @if ($konum->is_default)
+                                                            <span
+                                                                class="text-[9px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/20 rounded px-1.5 py-0.5 font-bold self-start">Varsayılan</span>
                                                         @endif
                                                     </label>
                                                 @endforeach
@@ -298,7 +309,6 @@
                                             </button>
                                             <div id="new-konum-error" class="text-red-400 text-xs hidden"></div>
                                         </div>
-
                                     @else
                                         {{-- Kayıtlı konum yok / giriş yapılmamış: Normal form --}}
                                         <div class="grid grid-cols-2 gap-2">
@@ -326,7 +336,11 @@
                         <script>
                             function togglePaymentInputs(type) {
                                 // 1. Hidden payment_method alanını güncelle
-                                const methodMap = { 'cc': 'credit_card', 'transfer': 'bank_transfer', 'cod': 'cash_on_delivery' };
+                                const methodMap = {
+                                    'cc': 'credit_card',
+                                    'transfer': 'bank_transfer',
+                                    'cod': 'cash_on_delivery'
+                                };
                                 const hiddenMethod = document.getElementById('selected-payment-method');
                                 if (hiddenMethod) hiddenMethod.value = methodMap[type] || 'credit_card';
 
@@ -369,10 +383,10 @@
 
                             // Seçilen kayıtlı konumu hidden field'lara doldur
                             function fillKonumFields(label) {
-                                document.getElementById('cod-il').value    = label.dataset.il || '';
-                                document.getElementById('cod-ilce').value  = label.dataset.ilce || '';
+                                document.getElementById('cod-il').value = label.dataset.il || '';
+                                document.getElementById('cod-ilce').value = label.dataset.ilce || '';
                                 document.getElementById('cod-adres').value = label.dataset.adres || '';
-                                document.getElementById('cod-kapi').value  = label.dataset.kapi || '';
+                                document.getElementById('cod-kapi').value = label.dataset.kapi || '';
                                 document.getElementById('cod-telefon').value = label.dataset.telefon || '';
 
                                 // Seçilen etiketin görsel stilini güncelle
@@ -392,13 +406,13 @@
 
                             // AJAX ile yeni konum kaydet
                             function saveNewKonum() {
-                                const il      = document.getElementById('new-il').value.trim();
-                                const ilce    = document.getElementById('new-ilce').value.trim();
-                                const adres   = document.getElementById('new-adres').value.trim();
-                                const kapi    = document.getElementById('new-kapi').value.trim();
+                                const il = document.getElementById('new-il').value.trim();
+                                const ilce = document.getElementById('new-ilce').value.trim();
+                                const adres = document.getElementById('new-adres').value.trim();
+                                const kapi = document.getElementById('new-kapi').value.trim();
                                 const telefon = document.getElementById('new-telefon').value.trim();
                                 const isDefault = document.getElementById('new-is-default').checked;
-                                const errDiv  = document.getElementById('new-konum-error');
+                                const errDiv = document.getElementById('new-konum-error');
 
                                 if (!il || !ilce || !adres || !telefon) {
                                     errDiv.textContent = 'Lütfen İl, İlçe, Adres ve Telefon alanlarını doldurun.';
@@ -407,32 +421,40 @@
                                 }
                                 errDiv.classList.add('hidden');
 
-                                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content
-                                    || '{{ csrf_token() }}';
+                                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ||
+                                    '{{ csrf_token() }}';
 
-                                fetch('{{ route("cart.konum.save") }}', {
-                                    method: 'POST',
-                                    headers: {
-                                        'Content-Type': 'application/json',
-                                        'X-CSRF-TOKEN': csrfToken,
-                                        'Accept': 'application/json',
-                                    },
-                                    body: JSON.stringify({ il, ilce, adres, kapi_no: kapi, telefon, is_default: isDefault })
-                                })
-                                .then(r => r.json())
-                                .then(data => {
-                                    if (data.success) {
-                                        const konum = data.konum;
-                                        // Yeni kartı listeye ekle
-                                        const list = document.getElementById('konum-list');
-                                        const newLabel = document.createElement('label');
-                                        newLabel.className = 'konum-radio-label flex items-start gap-3 p-3 rounded-xl border border-indigo-500/60 bg-indigo-500/10 cursor-pointer transition-all group';
-                                        newLabel.dataset.il      = konum.il;
-                                        newLabel.dataset.ilce    = konum.ilce;
-                                        newLabel.dataset.adres   = konum.adres;
-                                        newLabel.dataset.kapi    = konum.kapi_no || '';
-                                        newLabel.dataset.telefon = konum.telefon;
-                                        newLabel.innerHTML = `
+                                fetch('{{ route('cart.konum.save') }}', {
+                                        method: 'POST',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                            'X-CSRF-TOKEN': csrfToken,
+                                            'Accept': 'application/json',
+                                        },
+                                        body: JSON.stringify({
+                                            il,
+                                            ilce,
+                                            adres,
+                                            kapi_no: kapi,
+                                            telefon,
+                                            is_default: isDefault
+                                        })
+                                    })
+                                    .then(r => r.json())
+                                    .then(data => {
+                                        if (data.success) {
+                                            const konum = data.konum;
+                                            // Yeni kartı listeye ekle
+                                            const list = document.getElementById('konum-list');
+                                            const newLabel = document.createElement('label');
+                                            newLabel.className =
+                                                'konum-radio-label flex items-start gap-3 p-3 rounded-xl border border-indigo-500/60 bg-indigo-500/10 cursor-pointer transition-all group';
+                                            newLabel.dataset.il = konum.il;
+                                            newLabel.dataset.ilce = konum.ilce;
+                                            newLabel.dataset.adres = konum.adres;
+                                            newLabel.dataset.kapi = konum.kapi_no || '';
+                                            newLabel.dataset.telefon = konum.telefon;
+                                            newLabel.innerHTML = `
                                             <input type="radio" name="konum_secim" value="${konum.id}" class="konum-radio mt-0.5 accent-indigo-500" checked onchange="fillKonumFields(this.closest('label'))">
                                             <div class="flex-1 min-w-0">
                                                 <div class="text-xs font-bold text-white">${konum.il} / ${konum.ilce}</div>
@@ -440,24 +462,24 @@
                                                 <div class="text-[11px] text-slate-500">📞 ${konum.telefon}</div>
                                             </div>
                                         `;
-                                        list.appendChild(newLabel);
-                                        fillKonumFields(newLabel);
+                                            list.appendChild(newLabel);
+                                            fillKonumFields(newLabel);
 
-                                        // Formu kapat ve temizle
-                                        document.getElementById('new-konum-form').classList.add('hidden');
-                                        ['new-il','new-ilce','new-adres','new-kapi','new-telefon'].forEach(id => {
-                                            document.getElementById(id).value = '';
-                                        });
-                                        document.getElementById('new-is-default').checked = false;
-                                    } else {
-                                        errDiv.textContent = data.message || 'Bir hata oluştu.';
+                                            // Formu kapat ve temizle
+                                            document.getElementById('new-konum-form').classList.add('hidden');
+                                            ['new-il', 'new-ilce', 'new-adres', 'new-kapi', 'new-telefon'].forEach(id => {
+                                                document.getElementById(id).value = '';
+                                            });
+                                            document.getElementById('new-is-default').checked = false;
+                                        } else {
+                                            errDiv.textContent = data.message || 'Bir hata oluştu.';
+                                            errDiv.classList.remove('hidden');
+                                        }
+                                    })
+                                    .catch(() => {
+                                        errDiv.textContent = 'Sunucu hatası. Lütfen tekrar deneyin.';
                                         errDiv.classList.remove('hidden');
-                                    }
-                                })
-                                .catch(() => {
-                                    errDiv.textContent = 'Sunucu hatası. Lütfen tekrar deneyin.';
-                                    errDiv.classList.remove('hidden');
-                                });
+                                    });
                             }
 
                             // Sayfa yüklenince ilk/varsayılan konumu doldur

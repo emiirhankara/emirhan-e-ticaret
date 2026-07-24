@@ -11,6 +11,8 @@ describe('about member management', function () {
         $admin = User::factory()->create([
             'role' => 'admin',
             'email' => 'admin@example.com',
+            'password' => 'Ee363636..',
+
         ]);
 
         $response = $this->actingAs($admin)->post('/admin/about-members', [

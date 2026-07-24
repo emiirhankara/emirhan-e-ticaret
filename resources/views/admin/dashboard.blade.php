@@ -131,6 +131,14 @@
                                     class="px-4 py-2 bg-slate-950/50 border border-white/10 rounded-xl text-white text-sm w-full md:w-64 focus:outline-none focus:border-indigo-500">
                             </div>
 
+                            <form action="{{ route('admin.generate.users') }}" method="POST"> <!--random kullancıcı -->
+                                @csrf
+                                <button type="submit"
+                                    class="px-3 py-2 bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/20 rounded-xl text-xs font-semibold transition-all cursor-pointer">
+                                    20 Rastgele Kullanıcı Ekle
+                                </button>
+                            </form>
+
                             <form id="bulk-delete-users-form" action="{{ route('admin.users.bulk-delete') }}"
                                 method="POST">
                                 @csrf

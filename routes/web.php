@@ -90,7 +90,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::post('/admin/users/bulk-delete', [AdminController::class, 'bulkDeleteUsers'])->name('admin.users.bulk-delete');
     Route::post('/admin/users/{id}/update', [AdminController::class, 'updateUser'])->name('admin.users.update');
     Route::post('/admin/users/{id}/delete', [AdminController::class, 'deleteUser'])->name('admin.users.delete');
-    
+  Route::post('/admin/generate-users', [AdminController::class, 'generateRandomUsers'])->name('admin.generate.users');
     
     Route::post('/admin/products/add', [AdminController::class, 'addProduct'])->name('admin.products.add');
     Route::post('/admin/products/{id}/delete', [AdminController::class, 'deleteProduct'])->name('admin.products.delete');

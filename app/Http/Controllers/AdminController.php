@@ -12,10 +12,24 @@ use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class AdminController extends Controller
 {
-    
+    public function generateRandomUsers()
+{
+    for ($i = 0; $i < 20; $i++) {
+        User::create([
+            'name' => fake()->name(),
+            'email' => fake()->unique()->safeEmail(),
+            'password' => Hash::make('password123'), // Sabit bir şifre
+            'role' => 'user', // Rastgele kullanıcılar admin olmasın
+        ]);
+    }
+
+    return back()->with('success', '20 adet rastgele kullanıcı başarıyla eklendi!');
+}
     public function index()
     {
         $users = User::orderBy('created_at', 'desc')->get();
